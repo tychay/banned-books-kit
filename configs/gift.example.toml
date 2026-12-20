@@ -1,0 +1,9 @@
+# Personal edition. Copy to configs/gift.local.toml (ignored by git) and fill in.
+# library_name is printed as "<library_name> LIBRARY" on every pocket.
+# date_stamp is stamped on every card in the first empty row after the ban rows.
+# nudge_x / nudge_y: printer offset (positive x = right, negative y = up), tuned on an HP 9120e.
+name = "gift"
+library_name = "JANE DOE"
+date_stamp = "JAN 1 2027"
+nudge_x = "2.5mm"
+nudge_y = "-1mm"

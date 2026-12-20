@@ -1,0 +1,8 @@
+# Third-party images the kit uses. They are not in git (copyright): `python3 -m bbkit fetch` downloads
+# each one and normalizes it with ImageMagick into assets/<file>.
+
+[[asset]]
+file = "prh-read-banned-books-hero.jpg"
+# Banner of Penguin Random House's "Read Banned Books with the Pantheon Graphic Library" page
+# (https://sites.prh.com/pantheon-graphics-banned-books-2026). Served as f_auto, so the format varies.
+url = "https://res.cloudinary.com/itimages/image/upload/c_limit,w_3000,f_auto,q_auto/prd/splash_background_images/d136c0d3-4b0c-4b26-a8d7-6e7dbe6be1e1"

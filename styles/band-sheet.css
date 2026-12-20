@@ -1,0 +1,12 @@
+
+@page { size: letter portrait; margin: 0; }
+@page land { size: letter landscape; margin: 0; }
+body { font-family: "Courier Prime", monospace; color: #111; }
+.page { width: 8.5in; height: 11in; page-break-after: always; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4in; }
+.page.land { page: land; width: 11in; height: 8.5in; }
+.page:last-child { page-break-after: auto; }
+.cut { position: relative; display: flex; outline: 0.5pt dashed #777; outline-offset: 0.03in; }
+.lbl { position: absolute; left: 0; bottom: -0.24in; width: 100%; text-align: center; font: 6.5pt "Courier Prime", monospace; color: #888; white-space: nowrap; }
+/* fold / tuck marks above the outline: 1 tick = fold here, tape or tuck at the next */
+.tk { position: absolute; top: -0.17in; height: 0.11in; border-left: 0.5pt solid #333; }
+.fold { position: absolute; top: 0; bottom: 0; border-left: 0.5pt dashed rgba(255,255,255,.45); mix-blend-mode: difference; }

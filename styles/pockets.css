@@ -1,0 +1,29 @@
+/* DRAFT 4 (2026-12-19, rev 10 (bottom margin 21 mm clears seam)). Pocket sized from IMG_1903 (Photos): whole pocket ~95 x 125 mm; the front face is ~95 x 108 mm, and the back panel sticks up ~16 mm above it. Estimate from a 1024 px copy, +/- 2-3 mm: re-measure the front face with the ruler and edit :root. Page = whole pocket + 2 mm: the HP 9120e Tray 1 custom minimum is 76.2 x 127 mm, so the page is 95 x 127 (a 125 mm page was rejected as too small). The extra 2 mm is added to the back-panel strip so the face keeps its position from the face end. Typewriter wobble is generated (words never altered). ?guides draws the outline + margins. */
+:root{ --w:95mm; --h:127mm; --ft:18mm; --mx:10mm; --my:9mm; --mb:21mm; /* bottom margin: the pocket's glued bottom seam is ~17 mm up (test print 2026-12-19) */ --nudge-x:${nudge_x}; --nudge-y:${nudge_y}; /* printer offset carried over from the cards (HP 9120e, main tray, custom size, 2026-12-16): printed ~2.5 mm left and ~1 mm low, so +x right / -y up. In the rotated print version it is applied to the whole page, in paper terms. Not applied in ?guides. */ }
+@page{size:95mm 127mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pocket{width:var(--w);height:var(--h);position:relative;overflow:hidden;page-break-after:always;color:#15151a}
+.pocket:last-child{page-break-after:auto}
+.pocket>*{translate:var(--nudge-x) var(--nudge-y)}
+body.guides .pocket>*,body.rot .pocket>*{translate:none}
+i{font-style:normal;position:relative;display:inline-block;white-space:pre}
+span.w{white-space:nowrap}
+b.crowd{display:inline-block;width:.25em}
+/* stamped year, centered, numbering-machine style, red */
+.year{position:absolute;top:calc(var(--ft) + var(--my));left:var(--mx);right:var(--mx);text-align:center;font:700 16pt/1 "Stardos Stencil",serif;letter-spacing:.1em;color:#b3262b;opacity:.85;transform:rotate(-1.2deg)}
+/* typewriter, St. Louis PL style: call number on its own line, then author, then title stepped in. Lines are typed separately, so each is a little off from the others. Faded ribbon (dark gray, blue tint); call number red */
+.tw{position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--ft) + var(--my) + 4.2mm);font:10pt/1 "Special Elite",monospace;color:rgba(38,46,66,.74)}
+.tw .ln{position:relative;height:6mm;white-space:pre}
+
+/* printed summary-style text: plain proportional serif, one size, dark (printed ink does not fade) */
+.quote{position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--ft) + var(--my) + 28mm);font:400 8.6pt/1.42 "Source Serif 4",serif;text-align:justify;hyphens:none}
+.q{margin-bottom:3mm}
+.q .by{display:block;margin-top:.8mm;text-align:left;padding-left:5mm}
+/* library marker, after the NYPL Great Kills card: bold geometric sans caps, both lines identical, centered */
+.lib{position:absolute;left:var(--mx);right:var(--mx);bottom:var(--mb);text-align:center;font:700 8.4pt/1.3 "Jost",sans-serif;letter-spacing:.03em;color:#15151a}
+.lib .blank{display:inline-block;width:38mm;border-bottom:1.1px solid #15151a;margin-left:1.5mm;height:3.4mm;vertical-align:baseline}
+body.rot .pocket{transform:translate(var(--nudge-x),var(--nudge-y)) rotate(180deg)}
+body.rot.guides .pocket{transform:rotate(180deg)}
+body.guides .pocket{outline:1px solid #999;background:linear-gradient(#0000,#0000)}
+body.guides .pocket::before{content:"";position:absolute;left:0;right:0;top:var(--ft);bottom:0;outline:1px solid #c33}
+body.guides .pocket::after{content:"";position:absolute;left:var(--mx);right:var(--mx);top:calc(var(--ft) + var(--my));bottom:var(--mb);outline:1px dashed #6b8fd6}

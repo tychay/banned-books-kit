@@ -1,0 +1,66 @@
+# banned-books-kit
+
+Printables for gifting a stack of banned graphic novels as a "banned books library":
+
+- **Library cards**: text printed onto store-bought date-due cards (82 × 127 mm). The "date due" rows are the places and dates each book was challenged or banned, with a red BANNED stamp over them.
+- **Card pockets**: text printed onto kraft card pockets (95 × 127 mm): typed call number, author and title, a quote from the author, and a library marker.
+- **Belly band**: four panels (front, two sides, back) that wrap the stack: the publisher's banner, "why they were challenged", and a redacted Spiegelman quote.
+
+The books: *Maus I* and *Maus II* (Art Spiegelman), *Persepolis* (Marjane Satrapi), *Black Hole* (Charles Burns), *Anne Frank's Diary: The Graphic Adaptation* (Ari Folman, David Polonsky).
+
+## Requirements
+
+- Python 3.11 or newer (standard library only)
+- Google Chrome (PDFs are printed with headless Chrome; set `CHROME` to use another path)
+- ImageMagick 7 (`magick`) and `curl`
+- Internet access at build time (fonts come from Google Fonts)
+
+## Use
+
+```sh
+python3 -m bbkit fetch                                 # download the banner image into assets/
+python3 -m bbkit build --config configs/blog.toml      # -> out/blog/
+python3 -m bbkit build --config configs/gift.local.toml --out ~/somewhere   # replaces files there
+python3 -m bbkit compare old.pdf new.pdf               # page-by-page pixel check
+python3 -m unittest                                    # tests
+```
+
+Each build writes self-contained HTML (CSS inline, images embedded) and PDFs:
+
+| File | What |
+|---|---|
+| `cards.html`, `cards.pdf` | library cards, one per page |
+| `cards-TEST.pdf` | same text over fake ruled lines: print on plain paper, hold over a real card against a window |
+| `pockets.html`, `pockets.pdf` | pockets, upright (for viewing) |
+| `pockets-print.html`, `pockets-print.pdf` | pockets rotated 180° (the pocket's open top must not feed first) |
+| `pockets-print-TEST.pdf` | rotated pockets with outline and margin guides, no printer nudge |
+| `band.html`, `band.pdf` | band print sheets (Letter): front + side A in one piece, then back and side B |
+
+Print at 100% / actual size, no margins, background graphics on. Card and pocket pages use a custom paper size.
+
+## Editions
+
+An edition config says what personalizes a build:
+
+| Key | Meaning |
+|---|---|
+| `name` | edition id; default output folder `out/<name>` |
+| `library_name` | printed as `<library_name> LIBRARY` on the pockets; empty = a blank `LIBRARY OF ____` line |
+| `date_stamp` | stamped on each card in the first empty row after the ban rows; empty = none |
+| `nudge_x`, `nudge_y` | printer offset (positive x = right, negative y = up) |
+
+`configs/blog.toml` is the anonymous edition. For a personal one, copy `configs/gift.example.toml` to `configs/gift.local.toml`: `*.local.toml` is ignored by git, and `tests/test_privacy.py` fails if its name or date appears in a tracked file.
+
+## Data
+
+All book facts live in `data/books.toml` (see the comments at its top): works (band text and reasons, ban rows) and volumes (one card and one pocket each). Ban rows carry an optional `source` and a `checked` flag for readers; neither is printed. Rows marked `checked = false` come from unverified lists. Corrections with sources are welcome.
+
+Layout measurements (rows, columns, pocket margins, band panel sizes) are in `styles/*.css`, at the top of each file. They were measured on one brand of cards and pockets and one printer: check with the TEST prints before printing on real stock.
+
+## Third-party material
+
+The banner image belongs to Penguin Random House and is not in this repository: `fetch` downloads it from the source listed in `assets.toml`. Quotes are short attributed excerpts.
+
+## License
+
+MIT (see `LICENSE`). This covers the code and the data file, not the fetched images or the quoted text.

@@ -1,0 +1,47 @@
+/* Banned-books band. Panels are cut exactly on their outline and hang exactly there (no bleed).
+   Measured by hand 2026-12-19: bottom book 7.25 in wide, top book ~6.05 in wide, stack 4.5 in tall.
+   Order around the stack: front (top) | side A | back (bottom) | side B. Butt the corners, tape inside. */
+:root {
+  --Wf: 6.05in;  /* front panel: top book width */
+  --Wb: 7.25in;  /* back panel: bottom book width */
+  --H: 4.55in;   /* side panels: stack height (measured just over 4.5) */
+  --tab: 0.6in;  /* side B tuck tabs, both ends: slack lives here */
+  --T: 4.9in;    /* band thickness (along the stack length) */
+  --red: #d7262b; --dark: #3a3637; --blue: #2a6aa8; --cream: #f3f1e4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.panel { position: relative; overflow: hidden; height: var(--T); }
+.panel.front { width: var(--Wf); }
+.panel.back { width: var(--Wb); }
+.panel.sd { width: var(--H); }
+.panel.sd.b { width: calc(var(--H) + 2 * var(--tab)); }
+
+/* ---------- FRONT: PRH banner ---------- */
+.front { background: #fff; }
+.front .hero { position: absolute; left: 50%; top: 50%; width: 6.3in; transform: translate(-50%, -50%); }
+.front .hero div { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.front .hero img { display: block; width: 101%; margin: -0.5% 0 0 -0.5%; }
+
+/* ---------- SIDES: reasons ---------- */
+.side { background: #151313; color: #f2f0ea; }
+.side .view { position: absolute; inset: 0; padding: 0.3in 0.3in 0.25in; }
+.side.b .view { padding-left: calc(var(--tab) + 0.3in); padding-right: calc(var(--tab) + 0.3in); }
+.side .hdr { display: inline-block; background: var(--red); color: #fff; font: 11.5pt/1 "Archivo Black", sans-serif; padding: 0.05in 0.1in 0.04in; text-transform: uppercase; letter-spacing: 0.01em; }
+.side .book { margin-top: 0.17in; }
+.side .book h3 { font: 15pt/1 "Archivo Black", sans-serif; text-transform: uppercase; color: #fff; }
+.side .book h3 span { display: block; margin-top: 0.05in; font: 9.5pt/1 "Courier Prime", monospace; letter-spacing: 0.08em; color: #e5736f; }
+.side .book ul { list-style: none; margin-top: 0.12in; font: 9.8pt/1.3 "Special Elite", monospace; }
+.side .book li { padding-left: 1.5em; text-indent: -1.5em; }
+.side .book li::before { content: "\2014\00a0"; color: var(--red); }
+
+/* ---------- BACK: Spiegelman ---------- */
+.back { background: var(--cream); color: #111; }
+.back .blk { position: absolute; left: 0.35in; top: 1.2in; width: 3.05in; background: var(--blue); color: var(--cream); padding: 0.2in 0.18in 0.22in; font: 800 27pt/1.12 "Jost", sans-serif; text-transform: uppercase; letter-spacing: 0.07em; }
+.back .quote { position: absolute; left: 3.65in; top: 0.7in; width: 3.3in; font: 800 17pt/1.5 "Playfair Display", serif; }
+.back .red { display: inline-block; background: #0b0b0b; height: 0.22in; vertical-align: -0.02in; clip-path: polygon(0 12%, 6% 0, 40% 8%, 72% 0, 100% 10%, 97% 54%, 100% 92%, 66% 100%, 30% 92%, 3% 100%, 1% 52%); }
+.back .bubble { position: absolute; left: 3.65in; top: 3.2in; width: 3.0in; border: 0.07in solid var(--blue); background: var(--cream); padding: 0.14in 0.12in; text-align: center; font: 700 8pt/1.3 "Jost", sans-serif; }
+.back .bubble b { display: block; font: 800 11.5pt/1.2 "Jost", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; }
+.back .bubble i { font-style: italic; font-weight: 700; }
+.back .bubble::before { content: ""; position: absolute; left: 0.45in; bottom: -0.3in; width: 0; height: 0; border-left: 0.02in solid transparent; border-right: 0.3in solid transparent; border-top: 0.3in solid var(--blue); }
+.back .bubble::after { content: ""; position: absolute; left: 0.52in; bottom: -0.2in; width: 0; height: 0; border-right: 0.2in solid transparent; border-top: 0.2in solid var(--cream); }

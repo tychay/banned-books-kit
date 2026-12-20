@@ -1,0 +1,6 @@
+# Anonymous edition (for a blog post): blank library line on the pockets, no date stamp on the cards.
+name = "blog"
+library_name = ""
+date_stamp = ""
+nudge_x = "2.5mm"
+nudge_y = "-1mm"

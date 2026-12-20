@@ -1,0 +1,6 @@
+out/
+assets/
+configs/*.local.toml
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,173 @@
+# Book facts printed by the kit. Edit here, then rebuild; no generator holds book facts.
+#
+# [[work]]   one per book on the band (Maus covers both Maus volumes).
+#   bans     card rows: `when` and `where` are printed as written; `source` (URL or citation)
+#            and `checked` (confirmed by an independent source, not only an AI-generated list)
+#            are for readers of this file and are never printed.
+# [[volume]] one per physical book: one library card and one pocket each.
+#   seed     fixes the typewriter wobble on the pocket; change it and the wobble changes.
+#   bans     optional: replaces the work's rows on this volume's card.
+
+[band]
+header = "Why they were challenged"
+hero = "prh-read-banned-books-hero.jpg"
+hero_alt = "Read Banned Books with the Pantheon Graphic Library"
+back_block = "Censored but never silenced"
+# [█<width>] is a redaction bar of that width
+back_quote = "“To die, [█1.35in] [█1.5in] it’s easy. But you have to [█0.95in] [█1.0in] struggle for life.”"
+back_name = "Art Spiegelman"
+back_title = ["Maus I: A Survivor’s Tale:", "My Father Bleeds History"]
+
+[[work]]
+id = "maus"
+band_title = "Maus"
+band_by = "Art Spiegelman"
+band_side = "a"
+reasons = [
+  "eight curse words",
+  "a nude drawing",
+  "violence and suicide",
+  "“sexually explicit” under Missouri law",
+  "the swastika on the cover",
+]
+bans = [
+  { when = "APR 2015", where = "Moscow bookstores, RU: pulled", source = "NPR, PEN America, JTA, Moscow Times (2015)", checked = true },
+  { when = "JAN 2022", where = "McMinn Co. Schools, TN: removed", source = "https://www.pbs.org/newshour/arts/holocaust-novel-maus-banned-in-tennessee-school-district", checked = true },
+  { when = "MAR 2022", where = "Katy ISD, TX: reviewed", source = "Texas Monthly, Dan Solomon, 2022-04-01 (kept on 2022-04-06)", checked = true },
+  { when = "NOV 2022", where = "Ritenour S.D., MO: libraries", source = "https://jta.org/?p=1822575", checked = true },
+  { when = "FALL 2022", where = "Wentzville S.D., MO: pulled", source = "https://jta.org/?p=1822575", checked = true },
+  { when = "2023", where = "Nixa S.D., MO: challenged", source = "PEN America (kept)", checked = true },
+  { when = "2025", where = "Rosenberg, TX: under review", source = "Jerusalem Post / JTA, Andrew Lapin, 2025-10-04", checked = true },
+]
+
+[[work]]
+id = "persepolis"
+band_title = "Persepolis"
+band_by = "Marjane Satrapi"
+band_side = "a"
+reasons = [
+  "graphic torture scenes",
+  "language and violence",
+  "called “pornographic”",
+  "political viewpoint",
+]
+bans = [
+  { when = "MAR 2013", where = "Chicago Public Schools, IL", source = "https://www.wfae.org/2013-03-18/book-news-anger-after-chicago-school-district-removes-persepolis", checked = true },
+  { when = "2014", where = "ALA: #2 most challenged", source = "https://www.ala.org/bbooks/frequentlychallengedbooks/top10", checked = true },
+  { when = "2015", where = "Glenwood H.S., IL: challenged", source = "https://www.marshall.edu/library/bannedbooks/persepolis/", checked = true },
+  { when = "2019", where = "ALA: reported challenged", source = "https://www.ala.org/sites/default/files/advocacy/content/BannedBooksList2019.pdf", checked = true },
+  { when = "JUN 2021", where = "Commack H.S., NY: dropped", source = "CBLDF", checked = true },
+  { when = "MAR 2022", where = "Franklin Regional, PA: pulled", source = "TribLive; Comics Beat", checked = true },
+]
+
+[[work]]
+id = "black-hole"
+band_title = "Black Hole"
+band_by = "Charles Burns"
+band_side = "b"
+reasons = [
+  "nudity, in a book recommended for grades 11 and up",
+  "sex and drug use among teens (shelved with the adult books)",
+]
+bans = [
+  # Date disputed: the only dated source is a 2011 repost of a letter to School Library Journal; 2008 dates the controversy.
+  { when = "2008", where = "School Library Journal: challenged", source = "https://haligonia.ca/?p=36622", checked = false },
+  { when = "2019", where = "ALA: reported challenged", source = "https://www.ala.org/sites/default/files/advocacy/content/BannedBooksList2019.pdf", checked = true },
+]
+
+[[work]]
+id = "anne-frank"
+band_title = "Anne Frank’s Diary"
+band_by = "Folman & Polonsky"
+band_side = "b"
+reasons = [
+  "nudity (the statues)",
+  "puberty and sexuality passages",
+  "“inappropriate for any age”",
+  "said to minimize the Holocaust",
+  "the original diary: “a real downer”",
+]
+# Rows mix the graphic adaptation and the original diary (marked "original").
+bans = [
+  { when = "1983", where = "Alabama textbook board: challenged", source = "Adventures in Censorship (original diary)", checked = false },
+  { when = "JAN 2010", where = "Culpeper Co., VA: pulled", source = "Fox News, HNN, NCAC (original diary, Definitive Edition; reversed)", checked = true },
+  { when = "2019", where = "Josephine Co. Library, OR", source = "ALA Banned Books Week 2020 field report (original diary; kept)", checked = true },
+  { when = "2020", where = "Northwood S.D., NH: moved to YA", source = "ALA Field Report 2020", checked = true },
+  { when = "AUG 2022", where = "Keller ISD, TX: pulled", source = "https://www.timesofisrael.com/adaptation-of-anne-franks-diary-banned-by-texas-school-district/", checked = true },
+  { when = "MAR 2023", where = "Vero Beach H.S., FL: removed", source = "https://www.nbcnews.com/news/us-news/graphic-novel-based-anne-franks-diary-removed-florida-high-school-rcna79053", checked = true },
+  { when = "SEP 2023", where = "Hamshire-Fannett ISD, TX", source = "https://www.nbcnews.com/news/education/texas-teacher-removed-using-anne-frank-graphic-novel-sexual-content-rcna108039", checked = true },
+  { when = "AUG 2024", where = "Elizabeth S.D., CO: permission", source = "ALA Book Report 2024 (original diary; access restored 2025-03-19)", checked = true },
+  { when = "2025", where = "Rosenberg, TX: under review", source = "Jerusalem Post / JTA, Andrew Lapin, 2025-10-04", checked = true },
+  { when = "APR 2026", where = "Oak Ridge Schools, TN: removed", source = "Marshall University Libraries banned-books page (original diary)", checked = true },
+]
+
+[[volume]]
+id = "maus-1"
+work = "maus"
+seed = 1
+call = ["741.5", "SPI"]
+year = "1986"
+card_author = "Spiegelman, Art"
+card_title = "Maus I"
+pocket_author = "Spiegelman"
+pocket_title = "Maus I"
+quotes = [
+  { text = "Keep your nose in a book—and keep other people’s noses out of which books you choose to stick your nose into!", by = "Art Spiegelman" },
+]
+
+[[volume]]
+id = "maus-2"
+work = "maus"
+seed = 2
+call = ["741.5", "SPI"]
+year = "1991"
+card_author = "Spiegelman, Art"
+card_title = "Maus II"
+pocket_author = "Spiegelman"
+pocket_title = "Maus II"
+quotes = [
+  { text = "Banning books never works. It ignites the interest in reading what is forbidden.", by = "Art Spiegelman" },
+]
+
+[[volume]]
+id = "persepolis"
+work = "persepolis"
+seed = 3
+call = ["741.5", "SAT"]
+year = "2003"
+card_author = "Satrapi, Marjane"
+card_title = "The Complete Persepolis"
+pocket_author = "Satrapi"
+pocket_title = "Persepolis"
+quotes = [
+  { text = "A banned book—most of the time—is a good book.", by = "Marjane Satrapi" },
+  { text = "Culture and education are the lethal weapons against all kinds of fundamentalism.", by = "Marjane Satrapi" },
+]
+
+[[volume]]
+id = "black-hole"
+work = "black-hole"
+seed = 4
+call = ["741.5", "BUR"]
+year = "2005"
+card_author = "Burns, Charles"
+card_title = "Black Hole"
+pocket_author = "Burns"
+pocket_title = "Black Hole"
+quotes = [
+  { text = "I was able to read comics without being told they were going to rot my mind. As a result, my mind rotted.", by = "Charles Burns" },
+]
+
+[[volume]]
+id = "anne-frank"
+work = "anne-frank"
+seed = 5
+call = ["741.5", "FOL"]
+year = "2018"
+card_author = "Folman, Ari / Polonsky"
+card_title = "Anne Frank's Diary"
+pocket_author = "Folman"
+pocket_title = "Anne Frank’s Diary"
+quotes = [
+  { text = "I can shake off everything if I write; my sorrows disappear, my courage is reborn!", by = "Anne Frank" },
+]
