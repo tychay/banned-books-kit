@@ -45,6 +45,12 @@ class EditionTest(unittest.TestCase):
                 cards.page(DATA, {**GIFT, "handwriting": {"maus-1": "none.png"}}, Path(tmp))
         self.assertNotIn('class="hw"', cards.page(DATA, BLOG))
 
+    def test_cards_reversed(self):
+        fwd, rev = cards.page(DATA, BLOG), cards.page(DATA, BLOG, reverse=True)
+        order = lambda html: [t for t in ("Maus I<", "Maus II<", "Persepolis<", "Black Hole<", "Anne Frank's Diary<") if t in html]
+        pos = lambda html: sorted(order(html), key=html.index)
+        self.assertEqual(pos(rev), pos(fwd)[::-1])
+
     def test_row_positions(self):
         self.assertEqual(cards.row_top(0), "var(--row1-y)")
         self.assertEqual(cards.row_top(1), "calc(var(--row1-y) + var(--row-h))")

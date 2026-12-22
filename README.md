@@ -30,6 +30,7 @@ Each build writes self-contained HTML (CSS inline, images embedded) and PDFs:
 | File | What |
 |---|---|
 | `cards.html`, `cards.pdf` | library cards, one per page |
+| `cards-reversed.html`, `cards-reversed.pdf` | library cards, last card first (feeders that need the order reversed) |
 | `cards-TEST.pdf` | same text over fake ruled lines: print on plain paper, hold over a real card against a window |
 | `pockets.html`, `pockets.pdf` | pockets, upright (for viewing) |
 | `pockets-print.html`, `pockets-print.pdf` | pockets rotated 180° (the pocket's open top must not feed first) |

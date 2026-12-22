@@ -64,11 +64,12 @@ def handwriting(data, edition, assets=ASSETS):
     return {vid: data_uri(name, assets) for vid, name in hw.items()}
 
 
-def page(data, edition, assets=ASSETS):
+def page(data, edition, assets=ASSETS, reverse=False):
+    """reverse: last card first, for a feeder that stacks the first printed page at the bottom."""
     hw = handwriting(data, edition, assets)
     css = Template((ROOT / "styles" / "cards.css").read_text(encoding="utf-8")).substitute(
         nudge_x=edition["nudge_x"], nudge_y=edition["nudge_y"])
     head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f"<title>{TITLE}</title>\n{FONTS}\n<style>\n{css}</style>\n{GUIDES_JS}\n</head>\n<body>\n"
             "<!-- row N baseline = row1-y + (N-1) * row-h -->\n\n")
-    return head + "\n\n".join(card(v, edition, hw.get(v["id"])) for v in data["volumes"]) + "\n\n</body>\n</html>\n"
+    return head + "\n\n".join(card(v, edition, hw.get(v["id"])) for v in (data["volumes"][::-1] if reverse else data["volumes"])) + "\n\n</body>\n</html>\n"

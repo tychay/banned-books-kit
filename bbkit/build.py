@@ -8,6 +8,7 @@ from .embed import ASSETS
 # (html file, [(pdf file, query)]) in build order
 PDFS = {
     "cards.html": [("cards.pdf", ""), ("cards-TEST.pdf", "guides")],
+    "cards-reversed.html": [("cards-reversed.pdf", "")],
     "pockets.html": [("pockets.pdf", "")],
     "pockets-print.html": [("pockets-print.pdf", ""), ("pockets-print-TEST.pdf", "guides")],
     "band.html": [("band.pdf", "")],
@@ -18,6 +19,7 @@ def html_files(data: dict, edition: dict, assets: Path = ASSETS) -> dict[str, st
     """All HTML of an edition, built in memory first so a missing asset stops before anything is written."""
     return {
         "cards.html": cards.page(data, edition, assets),
+        "cards-reversed.html": cards.page(data, edition, assets, reverse=True),
         "pockets.html": pockets.page(data, edition, rot=False),
         "pockets-print.html": pockets.page(data, edition, rot=True),
         "band.html": band.page(data, edition, assets),
