@@ -7,6 +7,7 @@
 # [[volume]] one per physical book: one library card and one pocket each.
 #   seed     fixes the typewriter wobble on the pocket; change it and the wobble changes.
 #   bans     optional: replaces the work's rows on this volume's card.
+#   stamp_y  optional: top of this card's red BANNED stamp (default in styles/cards.css, --stamp-y).
 
 [band]
 header = "Why they were challenged"
@@ -137,6 +138,7 @@ call = ["741.5", "SAT"]
 year = "2003"
 card_author = "Satrapi, Marjane"
 card_title = "The Complete Persepolis"
+stamp_y = "2.3in"  # up, off the date-stamp row (row 7)
 pocket_author = "Satrapi"
 pocket_title = "Persepolis"
 quotes = [

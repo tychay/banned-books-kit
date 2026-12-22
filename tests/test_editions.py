@@ -21,7 +21,8 @@ class EditionTest(unittest.TestCase):
     def test_blog_is_anonymous(self):
         c, p = cards.page(DATA, BLOG), pockets.page(DATA, BLOG)
         self.assertNotIn('class="datestamp"', c.split("</style>")[1])
-        self.assertEqual(c.count('<div class="stamp">BANNED</div>'), 5)
+        self.assertEqual(c.count('<div class="stamp"'), 5)
+        self.assertEqual(c.count('<div class="stamp" style="--stamp-y:'), 1)  # Persepolis moved up
         self.assertEqual(p.count('LIBRARY OF <span class="blank"></span>'), 5)
         self.assertNotIn("JANE DOE", c + p)
 
@@ -31,6 +32,18 @@ class EditionTest(unittest.TestCase):
         self.assertEqual(c.count(">JAN 1 2027</div>"), 5)
         # date stamp in the first empty row: Anne Frank has 10 rows
         self.assertIn('<div class="datestamp" style="--r:10">', c)
+
+    def test_handwriting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "hw.png").write_bytes(b"\x89PNG")
+            c = cards.page(DATA, {**GIFT, "handwriting": {"black-hole": "hw.png"}}, Path(tmp))
+            self.assertEqual(c.count('<img class="hw"'), 1)
+            self.assertIn('<img class="hw" style="--r:2" src="data:image/png;base64,', c)
+            with self.assertRaisesRegex(ValueError, "no volume maus-3"):
+                cards.page(DATA, {**GIFT, "handwriting": {"maus-3": "hw.png"}}, Path(tmp))
+            with self.assertRaises(MissingAsset):
+                cards.page(DATA, {**GIFT, "handwriting": {"maus-1": "none.png"}}, Path(tmp))
+        self.assertNotIn('class="hw"', cards.page(DATA, BLOG))
 
     def test_row_positions(self):
         self.assertEqual(cards.row_top(0), "var(--row1-y)")

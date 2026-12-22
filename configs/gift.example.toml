@@ -7,3 +7,9 @@ library_name = "JANE DOE"
 date_stamp = "JAN 1 2027"
 nudge_x = "2.5mm"
 nudge_y = "-1mm"
+
+# Optional: a scanned handwritten line per card (volume id -> image under assets/, which git ignores), placed in
+# the name column of the date-stamp row. 300 dpi PNG, transparent background, left edge on the column rule,
+# the ruled line 7 mm below the top, 10.5 mm tall. Volumes without an entry get none.
+# [handwriting]
+# maus-1 = "handwriting/maus-1.png"

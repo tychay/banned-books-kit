@@ -2,7 +2,7 @@
 import tomllib
 from pathlib import Path
 
-DEFAULTS = {"library_name": "", "date_stamp": "", "nudge_x": "2.5mm", "nudge_y": "-1mm"}
+DEFAULTS = {"library_name": "", "date_stamp": "", "nudge_x": "2.5mm", "nudge_y": "-1mm", "handwriting": {}}
 
 
 def load(path: Path) -> dict:

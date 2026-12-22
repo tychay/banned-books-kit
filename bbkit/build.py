@@ -17,7 +17,7 @@ PDFS = {
 def html_files(data: dict, edition: dict, assets: Path = ASSETS) -> dict[str, str]:
     """All HTML of an edition, built in memory first so a missing asset stops before anything is written."""
     return {
-        "cards.html": cards.page(data, edition),
+        "cards.html": cards.page(data, edition, assets),
         "pockets.html": pockets.page(data, edition, rot=False),
         "pockets-print.html": pockets.page(data, edition, rot=True),
         "band.html": band.page(data, edition, assets),

@@ -14,6 +14,7 @@
     --col2-x:   30.2mm;  /* left edge of the BORROWER'S NAME column text */
     --nudge-y:  ${nudge_y};    /* printer offset: HP 9120e, tuned on real cards 2026-12-16 (-2.5 printed high). Negative = up. Not applied in ?guides mode */
     --nudge-x:  ${nudge_x};   /* printer offset: printed ~2.5 mm left on two real cards, 2026-12-16. Positive = right. Not applied in ?guides mode */
+    --hw-rule:  0.8mm;   /* ruled line below the row baseline (rules measured at 43.9 mm, row1-y 43.1) */
     --stamp-y:  2.9in;   /* BANNED stamp position: stamped on top of the ban rows on purpose (Terry 2026-12-18) */
   }
   body:not(.guides) .card > * { translate: var(--nudge-x) var(--nudge-y); }
@@ -28,6 +29,8 @@
   .narrow { font-size: 6.5pt; }
   /* first empty row after each card's ban rows (--r = number of printed rows): ink date stamp in the date column; the name column is left for the scanned handwriting */
   .datestamp { position: absolute; left: var(--col1-x); top: calc(var(--row1-y) + var(--r) * var(--row-h)); transform: translateY(-100%) rotate(-1.6deg); transform-origin: left bottom; font: 600 10.5pt/1 "Barlow Condensed", sans-serif; letter-spacing: .05em; color: #2c3a8c; opacity: .78; text-shadow: 0 0 .35px #2c3a8c; white-space: nowrap; }
+  /* scanned handwriting (edition `handwriting`), name column of the date-stamp row: frame top = ruled line - 7 mm; the row baseline sits --hw-rule above the line */
+  .hw { position: absolute; left: calc(var(--col2-x) - 0.07in); top: calc(var(--row1-y) + var(--r) * var(--row-h) + var(--hw-rule) - 7mm); height: 10.5mm; }
   .stamp { position: absolute; left: 0.45in; top: var(--stamp-y); transform: rotate(-18deg); font: 30pt "Black Ops One", sans-serif; color: #d7262b; border: 0.05in solid #d7262b; padding: 0 0.1in; opacity: .8; letter-spacing: .05em; }
 
   /* test mode (?guides): draws a fake ruled card so you can line it up against a real one over a window */
