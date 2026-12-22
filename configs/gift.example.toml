@@ -13,3 +13,6 @@ nudge_y = "-1mm"
 # the ruled line 7 mm below the top, 10.5 mm tall. Volumes without an entry get none.
 # [handwriting]
 # maus-1 = "handwriting/maus-1.png"
+# Optional: other images for cards-reversed (e.g. unadjusted scans); same shape. Without it, the same images.
+# [handwriting_reversed]
+# maus-1 = "handwriting/raw/maus-1.png"

@@ -55,9 +55,10 @@ def card(v, edition, hw=None):
     return "\n".join(lines)
 
 
-def handwriting(data, edition, assets=ASSETS):
-    """Volume id -> data: URI of its handwritten line; unknown volume ids are an error."""
-    hw = edition["handwriting"]
+def handwriting(data, edition, assets=ASSETS, reverse=False):
+    """Volume id -> data: URI of its handwritten line; unknown volume ids are an error. The reversed cards use
+    `handwriting_reversed` when the edition has it (e.g. unadjusted scans for the other side), else `handwriting`."""
+    hw = (reverse and edition.get("handwriting_reversed")) or edition["handwriting"]
     unknown = set(hw) - {v["id"] for v in data["volumes"]}
     if unknown:
         raise ValueError(f"handwriting: no volume {', '.join(sorted(unknown))}")
@@ -66,7 +67,7 @@ def handwriting(data, edition, assets=ASSETS):
 
 def page(data, edition, assets=ASSETS, reverse=False):
     """reverse: last card first, for a feeder that stacks the first printed page at the bottom."""
-    hw = handwriting(data, edition, assets)
+    hw = handwriting(data, edition, assets, reverse)
     css = Template((ROOT / "styles" / "cards.css").read_text(encoding="utf-8")).substitute(
         nudge_x=edition["nudge_x"], nudge_y=edition["nudge_y"])
     head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

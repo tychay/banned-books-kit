@@ -39,6 +39,11 @@ class EditionTest(unittest.TestCase):
             c = cards.page(DATA, {**GIFT, "handwriting": {"black-hole": "hw.png"}}, Path(tmp))
             self.assertEqual(c.count('<img class="hw"'), 1)
             self.assertIn('<img class="hw" style="--r:2" src="data:image/png;base64,', c)
+            (Path(tmp) / "raw.gif").write_bytes(b"GIF8")
+            both = {**GIFT, "handwriting": {"black-hole": "hw.png"}, "handwriting_reversed": {"black-hole": "raw.gif"}}
+            self.assertIn("image/png", cards.page(DATA, both, Path(tmp)))
+            self.assertNotIn("image/png", cards.page(DATA, both, Path(tmp), reverse=True))
+            self.assertIn("image/gif", cards.page(DATA, both, Path(tmp), reverse=True))
             with self.assertRaisesRegex(ValueError, "no volume maus-3"):
                 cards.page(DATA, {**GIFT, "handwriting": {"maus-3": "hw.png"}}, Path(tmp))
             with self.assertRaises(MissingAsset):

@@ -50,6 +50,7 @@ An edition config says what personalizes a build:
 | `date_stamp` | stamped on each card in the first empty row after the ban rows; empty = none |
 | `nudge_x`, `nudge_y` | printer offset (positive x = right, negative y = up) |
 | `handwriting` | optional table, volume id → scanned handwritten line under `assets/` (git-ignored), printed in the name column of the date-stamp row; see `configs/gift.example.toml` |
+| `handwriting_reversed` | optional, same shape: used by `cards-reversed` instead of `handwriting` |
 
 `configs/blog.toml` is the anonymous edition. For a personal one, copy `configs/gift.example.toml` to `configs/gift.local.toml`: `*.local.toml` is ignored by git, and `tests/test_privacy.py` fails if its name or date appears in a tracked file.
 
