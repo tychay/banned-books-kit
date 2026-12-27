@@ -52,6 +52,16 @@ An edition config says what personalizes a build:
 | `handwriting` | optional table, volume id → scanned handwritten line under `assets/` (git-ignored), printed in the name column of the date-stamp row; see `configs/gift.example.toml` |
 | `handwriting_reversed` | optional, same shape: used by `cards-reversed` instead of `handwriting` |
 
+### Handwriting images
+
+The kit does not include a tool to cut handwriting out of a scan; make the images in any image editor. Each is one card's line:
+
+- 300 dpi PNG with a transparent background, 10.5 mm tall (124 px)
+- the left edge sits on the card's column rule
+- the ruled line is 7 mm (83 px) below the top
+
+Put them under `assets/handwriting/` and list them in the `[handwriting]` table of your local config (see `configs/gift.example.toml`).
+
 `configs/blog.toml` is the anonymous edition. For a personal one, copy `configs/gift.example.toml` to `configs/gift.local.toml`: `*.local.toml` is ignored by git, and `tests/test_privacy.py` fails if its name or date appears in a tracked file.
 
 ## Data
