@@ -1,6 +1,8 @@
 # banned-books-kit
 
-Printables for gifting a stack of banned graphic novels as a "banned books library":
+Printables for gifting a stack of banned graphic novels as a "banned books library". The story behind it, with photos of the finished gift: [I'll Be Banned for Christmas](https://terrychay.com/article/gifting-banned-books-set.shtml).
+
+It makes:
 
 - **Library cards**: text printed onto store-bought date-due cards (82 × 127 mm). The "date due" rows are the places and dates each book was challenged or banned, with a red BANNED stamp over them.
 - **Card pockets**: text printed onto kraft card pockets (95 × 127 mm): typed call number, author and title, a quote from the author, and a library marker.
